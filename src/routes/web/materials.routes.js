@@ -50,7 +50,7 @@ export async function materialsWebRoutes(fastify, opts) {
     let mimeType = 'application/pdf';
     let fileBuffer = null;
     let fileUploaded = false;
-    let externalJobId = null;
+    const externalJobId = null;
 
     if (request.isMultipart()) {
       const parts = request.parts();
@@ -473,10 +473,10 @@ export async function materialsWebRoutes(fastify, opts) {
       <p>${material.description || 'Material acadêmico adaptado pelo Núcleo de Acessibilidade.'}</p>
       
       ${(() => {
-        const accessibleVersion = versions.find(v => v.version_type !== 'ORIGINAL') || versions[0];
-        const altTexts = accessibleVersion ? materialRepository.listAltTextsByVersion(accessibleVersion.id) : [];
-        if (!altTexts || altTexts.length === 0) return '';
-        return altTexts.map((at, idx) => `
+    const accessibleVersion = versions.find(v => v.version_type !== 'ORIGINAL') || versions[0];
+    const altTexts = accessibleVersion ? materialRepository.listAltTextsByVersion(accessibleVersion.id) : [];
+    if (!altTexts || altTexts.length === 0) return '';
+    return altTexts.map((at, idx) => `
         <div class="a11y-audiodesc-card" role="region" aria-label="Audiodescrição de imagem ${idx + 1}">
           <div class="a11y-audiodesc-header">
             <span class="a11y-audiodesc-tag">🖼️ Imagem ${idx + 1}: Audiodescrição</span>
@@ -486,7 +486,7 @@ export async function materialsWebRoutes(fastify, opts) {
             "${at.human_reviewed_alt || at.ai_suggested_alt}"
           </blockquote>
         </div>`).join('\n');
-      })()}
+  })()}
 
       <hr>
       <p><em>Este documento foi gerado pelo ecossistema Acessilia para uso acadêmico exclusivo.</em></p>
@@ -853,7 +853,7 @@ function htmlToPlainText(html) {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, '\'').replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s*\n+/g, '\n\n')
     .trim();

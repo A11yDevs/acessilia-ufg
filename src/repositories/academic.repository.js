@@ -125,11 +125,11 @@ export const academicRepository = {
       WHERE 1=1
     `;
     const params = [];
-    if (courseId) { sql += ` AND cl.course_id = ?`; params.push(courseId); }
-    if (subjectId) { sql += ` AND cl.subject_id = ?`; params.push(subjectId); }
-    if (periodId) { sql += ` AND cl.academic_period_id = ?`; params.push(periodId); }
+    if (courseId) { sql += ' AND cl.course_id = ?'; params.push(courseId); }
+    if (subjectId) { sql += ' AND cl.subject_id = ?'; params.push(subjectId); }
+    if (periodId) { sql += ' AND cl.academic_period_id = ?'; params.push(periodId); }
 
-    sql += ` ORDER BY ap.code DESC, s.name ASC, cl.code ASC`;
+    sql += ' ORDER BY ap.code DESC, s.name ASC, cl.code ASC';
     return db.prepare(sql).all(...params);
   },
 

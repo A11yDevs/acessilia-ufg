@@ -95,7 +95,7 @@ describe('Leitura em voz alta: tabelas com símbolos e células mescladas (revis
     );
     assert.deepEqual(headers, ['Curso', 'Aluno']);
     assert.deepEqual(bodyRows, [['Computação', 'Ana'], ['Computação', 'Bruno']]);
-    assert.ok(speak(`<table><thead><tr><th>Curso</th><th>Aluno</th></tr></thead><tbody><tr><td rowspan="2">Computação</td><td>Ana</td></tr><tr><td>Bruno</td></tr></tbody></table>`)
+    assert.ok(speak('<table><thead><tr><th>Curso</th><th>Aluno</th></tr></thead><tbody><tr><td rowspan="2">Computação</td><td>Ana</td></tr><tr><td>Bruno</td></tr></tbody></table>')
       .includes('Linha 2: Curso: Computação; Aluno: Bruno. Fim da tabela.'));
   });
 

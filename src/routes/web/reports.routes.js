@@ -84,7 +84,7 @@ export async function reportsWebRoutes(fastify, opts) {
     preHandler: [fastify.requirePermission('auditoria.visualizar')]
   }, async (request, reply) => {
     const totalMaterials = db.prepare('SELECT COUNT(*) as count FROM materials').get().count;
-    const approvedMaterials = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status IN ('APROVADO', 'PUBLICADO')").get().count;
+    const approvedMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status IN (\'APROVADO\', \'PUBLICADO\')').get().count;
     const totalSubjectsCovered = db.prepare('SELECT COUNT(DISTINCT subject_id) as count FROM materials WHERE current_status IN (\'APROVADO\', \'PUBLICADO\')').get().count;
     const totalRequests = db.prepare('SELECT COUNT(*) as count FROM accessibility_requests').get().count;
 

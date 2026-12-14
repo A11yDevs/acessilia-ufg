@@ -122,7 +122,7 @@ export const botAcessService = {
       // 1. Tenta baixar o arquivo processado pelo Core para salvar no disco local
       // storage_path guarda o download_url do Core: é dele que saem os outros formatos
       // (PDF, DOCX, MP3...). A cópia local do HTML fica em uploads/accessible_<job>.html.
-      let storagePath = result.downloadUrl || result.processedDocumentUrl;
+      const storagePath = result.downloadUrl || result.processedDocumentUrl;
       let htmlContent = null;
       let fileSizeBytes = 1024;
 

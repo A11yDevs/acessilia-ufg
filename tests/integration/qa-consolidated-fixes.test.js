@@ -39,7 +39,7 @@ test('Testes de Homologação dos Achados de QA (G8, G10, M1, M2, M3, M10, B2, B
     assert.ok(version, 'Deve existir uma versão');
 
     // Fecha qualquer revisão ativa prévia para isolar o teste
-    db.prepare("UPDATE reviews SET status = 'APROVADO' WHERE material_version_id = ? AND status = 'EM_ANDAMENTO'").run(version.id);
+    db.prepare('UPDATE reviews SET status = \'APROVADO\' WHERE material_version_id = ? AND status = \'EM_ANDAMENTO\'').run(version.id);
 
     // Inicia a primeira revisão (assíncrona)
     const rev1 = await materialService.startReview(version.id, admin);
@@ -49,7 +49,7 @@ test('Testes de Homologação dos Achados de QA (G8, G10, M1, M2, M3, M10, B2, B
     const rev2 = await materialService.startReview(version.id, admin);
     assert.equal(rev1.id, rev2.id, 'Deve retornar a mesma revisão ativa existente');
 
-    const activeCount = db.prepare("SELECT COUNT(*) as count FROM reviews WHERE material_version_id = ? AND status = 'EM_ANDAMENTO'").get(version.id).count;
+    const activeCount = db.prepare('SELECT COUNT(*) as count FROM reviews WHERE material_version_id = ? AND status = \'EM_ANDAMENTO\'').get(version.id).count;
     assert.equal(activeCount, 1, 'Deve existir exatamente uma revisão ativa para a versão');
   });
 
@@ -61,7 +61,7 @@ test('Testes de Homologação dos Achados de QA (G8, G10, M1, M2, M3, M10, B2, B
 
     // Cria revisão para teste
     const version = db.prepare('SELECT id FROM material_versions ORDER BY id DESC LIMIT 1').get();
-    db.prepare("UPDATE reviews SET status = 'APROVADO' WHERE material_version_id = ? AND status = 'EM_ANDAMENTO'").run(version.id);
+    db.prepare('UPDATE reviews SET status = \'APROVADO\' WHERE material_version_id = ? AND status = \'EM_ANDAMENTO\'').run(version.id);
     const rev = await materialService.startReview(version.id, admin);
 
     // Exige justificativa ao solicitar correção ou reprovar (M3)
@@ -108,7 +108,7 @@ test('Testes de Homologação dos Achados de QA (G8, G10, M1, M2, M3, M10, B2, B
     }, /A função \(role\) especificada não existe/i);
 
     // Verifica que o rollback impediu usuário órfão
-    const orphan = db.prepare("SELECT id FROM users WHERE email = 'atomic_test@acessilia.ufg.br'").get();
+    const orphan = db.prepare('SELECT id FROM users WHERE email = \'atomic_test@acessilia.ufg.br\'').get();
     assert.equal(orphan, undefined, 'Usuário não deve existir no banco após rollback de transação');
   });
 

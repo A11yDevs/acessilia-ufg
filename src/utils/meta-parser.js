@@ -23,7 +23,7 @@ export function parseAcessiliaMetadata(htmlString) {
   let rawData = pMatch[1].trim();
 
   rawData = rawData
-    .replace(/&#x27;/g, "'")
+    .replace(/&#x27;/g, '\'')
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
@@ -176,7 +176,7 @@ export function enhanceAccessibleHtml(htmlContent) {
       const cleanAlt = altText
         .replace(/&amp;/g, '&')
         .replace(/&quot;/g, '"')
-        .replace(/&#x27;/g, "'")
+        .replace(/&#x27;/g, '\'')
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>');
 
@@ -200,7 +200,7 @@ export function enhanceAccessibleHtml(htmlContent) {
     <button type="button" class="btn btn-sm btn-a11y-speak" onclick="window.speakAudiodesc(this)" data-text="${escapedAlt}" aria-label="Ouvir audiodescrição em voz alta">
       🔊 Ouvir Descrição
     </button>
-    <button type="button" class="btn btn-sm" onclick="window.copyAudiodesc(this, '${escapedAlt.replace(/'/g, "\\'")}')" aria-label="Copiar texto da audiodescrição">
+    <button type="button" class="btn btn-sm" onclick="window.copyAudiodesc(this, '${escapedAlt.replace(/'/g, '\\\'')}')" aria-label="Copiar texto da audiodescrição">
       📋 Copiar Texto
     </button>
   </div>

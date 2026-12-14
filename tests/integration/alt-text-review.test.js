@@ -111,7 +111,7 @@ test('Revisão Humana de Textos Alternativos (Issue #6)', async (t) => {
         'content-type': 'application/x-www-form-urlencoded',
         cookie: cookieHeader
       },
-      payload: `humanReviewedAlt=Sem+CSRF&status=APROVADO`
+      payload: 'humanReviewedAlt=Sem+CSRF&status=APROVADO'
     });
     assert.equal(resNoCsrf.statusCode, 403);
   });

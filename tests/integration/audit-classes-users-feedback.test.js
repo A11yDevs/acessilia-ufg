@@ -21,7 +21,7 @@ test('Gestão de Turmas, Feedbacks Discentes, Edição de Materiais e Edição d
     ]
   };
 
-  let currentUser = admin;
+  const currentUser = admin;
   app.addHook('onRequest', async (req) => {
     if (currentUser) {
       req.user = currentUser;

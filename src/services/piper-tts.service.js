@@ -53,7 +53,7 @@ function htmlFragmentToText(fragment) {
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&#x27;|&#39;/g, '\'')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
@@ -76,7 +76,7 @@ export function formatCodeForSpeech(codeHtml) {
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&#x27;|&#39;/g, '\'')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/\/\/\s*(.*)/g, ' comentário: $1 ')
@@ -243,28 +243,28 @@ export class PiperTtsService {
 
     // 4. Converte símbolos matemáticos e pontuações em palavras legíveis
     text = text.replace(/&amp;/g, ' e ')
-               .replace(/&lt;/g, ' menor que ')
-               .replace(/&gt;/g, ' maior que ')
-               .replace(/&quot;/g, ' ')
-               .replace(/&#x27;/g, ' ')
-               .replace(/&nbsp;/g, ' ')
-               .replace(/§/g, ' parágrafo ')
-               .replace(/%/g, ' por cento ')
-               .replace(/\+/g, ' mais ')
-               .replace(/=/g, ' igual a ');
+      .replace(/&lt;/g, ' menor que ')
+      .replace(/&gt;/g, ' maior que ')
+      .replace(/&quot;/g, ' ')
+      .replace(/&#x27;/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/§/g, ' parágrafo ')
+      .replace(/%/g, ' por cento ')
+      .replace(/\+/g, ' mais ')
+      .replace(/=/g, ' igual a ');
 
     // 5. Remove marcadores markdown e caracteres especiais soltos
     text = text.replace(/[*_~`#|>]/g, ' ')
-               .replace(/\[\s*\]/g, ' ')
-               .replace(/[-_=]{2,}/g, ', ')
-               .replace(/[^\w\s.,;:!?áàâãéèêíïóôõöúçñÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇÑ()-]/g, ' ');
+      .replace(/\[\s*\]/g, ' ')
+      .replace(/[-_=]{2,}/g, ', ')
+      .replace(/[^\w\s.,;:!?áàâãéèêíïóôõöúçñÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇÑ()-]/g, ' ');
 
     // 6. Normaliza sequências repetitivas de pontuação que geram ruídos
     text = text.replace(/\.{2,}/g, '.')
-               .replace(/,{2,}/g, ',')
-               .replace(/!{2,}/g, '!')
-               .replace(/\?{2,}/g, '?')
-               .replace(/;\s*;/g, ';');
+      .replace(/,{2,}/g, ',')
+      .replace(/!{2,}/g, '!')
+      .replace(/\?{2,}/g, '?')
+      .replace(/;\s*;/g, ';');
 
     // 7. Normaliza quebras de linha e múltiplos espaços
     text = text.replace(/[\r\n\t]+/g, ' ');

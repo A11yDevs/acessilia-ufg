@@ -14,8 +14,8 @@ export async function dashboardWebRoutes(fastify, opts) {
       const totalCourses = db.prepare('SELECT COUNT(*) as count FROM courses').get().count;
       const totalSubjects = db.prepare('SELECT COUNT(*) as count FROM subjects').get().count;
       const totalMaterials = db.prepare('SELECT COUNT(*) as count FROM materials').get().count;
-      const approvedMaterials = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status IN ('APROVADO', 'PUBLICADO')").get().count;
-      const pendingMaterials = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status IN ('AGUARDANDO_REVISAO', 'EM_REVISAO')").get().count;
+      const approvedMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status IN (\'APROVADO\', \'PUBLICADO\')').get().count;
+      const pendingMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status IN (\'AGUARDANDO_REVISAO\', \'EM_REVISAO\')').get().count;
       
       // % de disciplinas com materiais acessíveis
       const subjectsWithMaterials = db.prepare('SELECT COUNT(DISTINCT subject_id) as count FROM materials WHERE current_status IN (\'APROVADO\', \'PUBLICADO\')').get().count;
@@ -41,17 +41,17 @@ export async function dashboardWebRoutes(fastify, opts) {
       };
     } else if (user.roleCode === 'PROFESSOR') {
       const myMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE teacher_user_id = ?').get(user.id).count;
-      const myApprovedMaterials = db.prepare("SELECT COUNT(*) as count FROM materials WHERE teacher_user_id = ? AND current_status = 'APROVADO'").get(user.id).count;
-      const pendingJobs = db.prepare("SELECT COUNT(*) as count FROM materials WHERE teacher_user_id = ? AND current_status = 'AGUARDANDO_PROCESSAMENTO'").get(user.id).count;
+      const myApprovedMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE teacher_user_id = ? AND current_status = \'APROVADO\'').get(user.id).count;
+      const pendingJobs = db.prepare('SELECT COUNT(*) as count FROM materials WHERE teacher_user_id = ? AND current_status = \'AGUARDANDO_PROCESSAMENTO\'').get(user.id).count;
       stats = { myMaterials, myApprovedMaterials, pendingJobs };
     } else if (user.roleCode === 'REVISOR') {
-      const pendingReviews = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status IN ('AGUARDANDO_REVISAO', 'CORRECAO_SOLICITADA')").get().count;
-      const inProgressReviews = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status = 'EM_REVISAO'").get().count;
+      const pendingReviews = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status IN (\'AGUARDANDO_REVISAO\', \'CORRECAO_SOLICITADA\')').get().count;
+      const inProgressReviews = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status = \'EM_REVISAO\'').get().count;
       stats = { pendingReviews, inProgressReviews };
     } else {
       // ALUNO
       const myRequests = db.prepare('SELECT COUNT(*) as count FROM accessibility_requests WHERE requester_user_id = ?').get(user.id).count;
-      const availableMaterials = db.prepare("SELECT COUNT(*) as count FROM materials WHERE current_status = 'PUBLICADO' OR current_status = 'APROVADO'").get().count;
+      const availableMaterials = db.prepare('SELECT COUNT(*) as count FROM materials WHERE current_status = \'PUBLICADO\' OR current_status = \'APROVADO\'').get().count;
       stats = { myRequests, availableMaterials };
     }
 
