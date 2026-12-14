@@ -144,6 +144,28 @@ export async function runSeeds() {
     VALUES (1, 1, '2026.1', '2026-02-01', '2026-06-30', 1)
   `).run();
 
+  // 4b. Criar dados acadêmicos de teste (Curso, Disciplina, Turma)
+  // Necessário para os testes de integração que esperam subjectId: 1
+  db.prepare(`
+    INSERT OR IGNORE INTO courses (id, department_id, code, name, modality, duration_semesters, status)
+    VALUES (1, 1, 'CCOMP', 'Ciencia da Computacao', 'PRESENCIAL', 8, 'ACTIVE')
+  `).run();
+
+  db.prepare(`
+    INSERT OR IGNORE INTO subjects (id, department_id, code, name, description, workload_hours, status)
+    VALUES (1, 1, 'INF001', 'Introducao a Computacao', 'Disciplina basica para testes', 60, 'ACTIVE')
+  `).run();
+
+  db.prepare(`
+    INSERT OR IGNORE INTO course_subjects (id, course_id, subject_id, recommended_semester, is_mandatory)
+    VALUES (1, 1, 1, 1, 1)
+  `).run();
+
+  db.prepare(`
+    INSERT OR IGNORE INTO classes (id, course_id, subject_id, academic_period_id, code, location, schedule_description, status)
+    VALUES (1, 1, 1, 1, 'T01', 'Lab 101', 'Segunda e Quarta 14:00', 'ACTIVE')
+  `).run();
+
   // 5. Usuarios de Teste Iniciais (Credenciais de Dev temporarias)
   // Senha padrao para desenvolvimento: Temp@123456
   const devPasswordHash = await hashPassword('Temp@123456');
